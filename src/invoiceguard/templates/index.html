@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InvoiceGuard — FinOps AI Agent</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-alt: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 24px 20px 60px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 22px;
+      border-bottom: 1px solid var(--border); padding-bottom: 16px;
+    }
+    h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+    .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    select, input[type="text"], button {
+      background: var(--card-alt); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-size: 0.88rem;
+    }
+    button { cursor: pointer; font-weight: 600; transition: 0.15s; }
+    button:hover { border-color: var(--accent); }
+    .btn-primary { background: #0284c7; border-color: #0284c7; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-green { background: #15803d; border-color: #16a34a; }
+    .btn-red { background: #b91c1c; border-color: #dc2626; }
+    .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: #e2e8f0; }
+    .dropzone {
+      border: 2px dashed var(--border); border-radius: 10px; padding: 18px;
+      text-align: center; margin-bottom: 14px; background: rgba(30,41,59,0.45);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 0.78rem; padding: 6px 10px; border-radius: 999px;
+      background: var(--card-alt); border: 1px solid var(--border); color: #e2e8f0;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+    }
+    .st-approved { background: rgba(34,197,94,0.18); color: #4ade80; border: 1px solid #16a34a; }
+    .st-waiting_approval { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid #d97706; }
+    .st-rejected { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid #dc2626; }
+    .st-needs_review { background: rgba(168,85,247,0.18); color: #c084fc; border: 1px solid #9333ea; }
+    .memo {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.82rem; color: #cbd5e1; margin: 12px 0;
+    }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .metric { background: var(--card-alt); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; }
+    .metric strong { display: block; font-size: 0.95rem; color: var(--accent); }
+    .tabs { display: flex; gap: 8px; margin: 22px 0 12px; flex-wrap: wrap; }
+    .tab-btn.active { background: #0284c7; border-color: #0284c7; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .flags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .flag { font-size: 0.75rem; background: rgba(239,68,68,0.15); color: #fca5a5; padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(239,68,68,0.35); }
+    .hitl-bar { display: flex; gap: 10px; margin: 12px 0; padding: 12px; background: rgba(245,158,11,0.1); border: 1px solid #d97706; border-radius: 8px; align-items: center; flex-wrap: wrap; }
+    .hidden { display: none; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>InvoiceGuard</h1>
+        <div class="subtitle">FinOps AI-агент проверки счетов и первички РК • Документы + RAG + MCP + HITL + Crash-Resume + Skill</div>
+      </div>
+      <div class="controls">
+        <select id="providerSelect" title="LLM Provider">
+          <option value="mock" {% if default_provider == 'mock' %}selected{% endif %}>mock (offline demo)</option>
+          <option value="openai" {% if default_provider == 'openai' %}selected{% endif %}>openai (gpt-4o-mini)</option>
+          <option value="gemini" {% if default_provider == 'gemini' %}selected{% endif %}>gemini (2.5-flash)</option>
+          <option value="anthropic" {% if default_provider == 'anthropic' %}selected{% endif %}>anthropic (haiku)</option>
+        </select>
+        <select id="erpModeSelect" title="ERP Transport">
+          <option value="direct" selected>ERP: direct</option>
+          <option value="mcp">ERP: MCP stdio</option>
+        </select>
+        <label style="font-size:0.85rem; display:flex; align-items:center; gap:5px;">
+          <input type="checkbox" id="skillToggle" checked /> Skill ON
+        </label>
+        <button onclick="resetDemo()" title="Сбросить тестовую БД ERP и задачи">Сброс БД</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Загрузить счет (PDF / PNG-скан / TXT)</h2>
+        <div class="dropzone">
+          <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.txt" />
+          <div style="margin-top:10px;">
+            <button class="btn-primary" onclick="uploadInvoice()">Проверить файл</button>
+          </div>
+          <div class="muted" style="margin-top:6px;">Порог HITL: > {{ "{:,}".format(hitl_threshold).replace(",", " ") }} KZT</div>
+        </div>
+
+        <h2 style="margin-top:14px;">Или прогнать тестовый кейс (15 фикстур)</h2>
+        <div class="chips">
+          {% for f in fixtures %}
+          <button class="chip" onclick="runFixture('{{ f.filename }}')" title="{{ f.category }}">
+            {{ f.id }} ({{ f.format }}) — {{ f.category }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Результат аудита и HITL-контроль</h2>
+        <div id="resultEmpty" class="muted">Выберите тестовый счет слева или загрузите PDF/скан.</div>
+        <div id="resultBox" class="hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div><strong id="resJobId"></strong> • <span id="resVendor" class="muted"></span></div>
+            <span id="resStatusBadge" class="badge"></span>
+          </div>
+          <div id="resFlags" class="flags"></div>
+
+          <div id="hitlBar" class="hitl-bar hidden">
+            <span><strong>Требуется подтверждение CFO (HITL):</strong></span>
+            <button class="btn-green" onclick="hitlDecision('approve')">Одобрить оплату (CFO)</button>
+            <button class="btn-red" onclick="hitlDecision('reject')">Отклонить</button>
+          </div>
+
+          <div id="resMemo" class="memo"></div>
+          <div class="muted" id="resSources"></div>
+
+          <div class="metrics">
+            <div class="metric">Провайдер<strong id="mProvider">-</strong></div>
+            <div class="metric">Шаги / Токены<strong id="mTokens">-</strong></div>
+            <div class="metric">Стоимость (USD)<strong id="mCost">-</strong></div>
+            <div class="metric">Задержка<strong id="mLatency">-</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('ledger', this)">Реестр платежей (ERP SQLite)</button>
+      <button class="tab-btn" onclick="showTab('jobs', this)">История задач (Jobs DB)</button>
+      <button class="tab-btn" onclick="showTab('rag', this)">Вопросы по регламенту (RAG)</button>
+      <button class="tab-btn" onclick="showTab('traces', this)">Трассы (traces.jsonl)</button>
+    </div>
+
+    <div id="tab-ledger" class="card">
+      <h2>Зарегистрированные платежи в SQLite ERP</h2>
+      <div id="ledgerTable">Загрузка...</div>
+    </div>
+
+    <div id="tab-jobs" class="card hidden">
+      <h2>Состояние задач (отдельно от истории LLM)</h2>
+      <div id="jobsTable">Загрузка...</div>
+    </div>
+
+    <div id="tab-rag" class="card hidden">
+      <h2>Поиск по базе договоров и регламентов (Skill не активируется)</h2>
+      <div style="display:flex; gap:10px; margin-bottom:12px;">
+        <input type="text" id="ragInput" style="flex:1;" placeholder="Например: Какой лимит счета у ИП Nomad Design Studio?" />
+        <button class="btn-primary" onclick="askPolicy()">Спросить</button>
+      </div>
+      <div id="ragAnswer" class="memo hidden"></div>
+    </div>
+
+    <div id="tab-traces" class="card hidden">
+      <h2>Структурированные трассы вызовов (секреты маскируются)</h2>
+      <div id="tracesTable">Загрузка...</div>
+    </div>
+  </div>
+
+  <script>
+    let currentJobId = null;
+
+    function getOpts() {
+      return {
+        provider: document.getElementById("providerSelect").value,
+        erp_mode: document.getElementById("erpModeSelect").value,
+        skill_enabled: document.getElementById("skillToggle").checked,
+      };
+    }
+
+    function renderResult(data) {
+      currentJobId = data.job_id;
+      document.getElementById("resultEmpty").classList.add("hidden");
+      document.getElementById("resultBox").classList.remove("hidden");
+      document.getElementById("resJobId").textContent = data.job_id;
+      document.getElementById("resVendor").textContent = data.invoice
+        ? `${data.invoice.vendor_name} • ${data.invoice.invoice_number}`
+        : "Извлечение не удалось";
+
+      const badge = document.getElementById("resStatusBadge");
+      badge.textContent = data.status;
+      badge.className = `badge st-${data.status}`;
+
+      const flagsEl = document.getElementById("resFlags");
+      flagsEl.innerHTML = (data.flags || []).map(f => `<span class="flag">${f}</span>`).join("");
+
+      const hitlBar = document.getElementById("hitlBar");
+      if (data.status === "waiting_approval") hitlBar.classList.remove("hidden");
+      else hitlBar.classList.add("hidden");
+
+      document.getElementById("resMemo").textContent = data.audit_memo || data.summary || "";
+      document.getElementById("resSources").textContent =
+        `Skill: ${data.skill_activated ? "ON (kz-invoice-audit)" : "OFF"} | RAG: ${(data.rag_sources || []).join(", ") || "нет"} | Payment ID: ${data.payment_id || "—"}`;
+
+      document.getElementById("mProvider").textContent =
+        `${data.provider_used || "-"}/${data.model_used || "-"}${data.fallback_triggered ? " (FALLBACK)" : ""}`;
+      document.getElementById("mTokens").textContent =
+        `${data.steps_taken} шагов / ${data.total_input_tokens}+${data.total_output_tokens}`;
+      document.getElementById("mCost").textContent =
+        data.total_cost_usd === null ? "unknown" : `$${Number(data.total_cost_usd).toFixed(6)}`;
+      document.getElementById("mLatency").textContent = `${Math.round(data.latency_ms || 0)} ms`;
+
+      refreshTables();
+    }
+
+    async function runFixture(filename) {
+      const opts = getOpts();
+      document.getElementById("resMemo").textContent = "Выполняется аудит...";
+      document.getElementById("resultEmpty").classList.add("hidden");
+      document.getElementById("resultBox").classList.remove("hidden");
+      const resp = await fetch("/api/audit/fixture", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filename, ...opts }),
+      });
+      renderResult(await resp.json());
+    }
+
+    async function uploadInvoice() {
+      const input = document.getElementById("fileInput");
+      if (!input.files.length) return alert("Выберите файл PDF, PNG или TXT");
+      const opts = getOpts();
+      const fd = new FormData();
+      fd.append("file", input.files[0]);
+      fd.append("provider", opts.provider);
+      fd.append("erp_mode", opts.erp_mode);
+      fd.append("skill_enabled", String(opts.skill_enabled));
+      const resp = await fetch("/api/audit/upload", { method: "POST", body: fd });
+      renderResult(await resp.json());
+    }
+
+    async function hitlDecision(action) {
+      if (!currentJobId) return;
+      const resp = await fetch(`/api/jobs/${currentJobId}/${action}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ approver: "CFO-Demo" }),
+      });
+      renderResult(await resp.json());
+    }
+
+    async function askPolicy() {
+      const q = document.getElementById("ragInput").value.trim();
+      if (!q) return;
+      const resp = await fetch("/api/rag/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q, provider: document.getElementById("providerSelect").value }),
+      });
+      const data = await resp.json();
+      const box = document.getElementById("ragAnswer");
+      box.classList.remove("hidden");
+      box.textContent =
+        `Ответ: ${data.answer}\n` +
+        `Есть в базе: ${data.has_answer} | Источники: ${(data.sources || []).join(", ") || "нет"} | Skill activated: ${data.skill_activated}`;
+    }
+
+    async function resetDemo() {
+      await fetch("/api/demo/reset", { method: "POST" });
+      document.getElementById("resultBox").classList.add("hidden");
+      document.getElementById("resultEmpty").classList.remove("hidden");
+      refreshTables();
+    }
+
+    function showTab(name, btn) {
+      ["ledger", "jobs", "rag", "traces"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== name);
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      refreshTables();
+    }
+
+    async function refreshTables() {
+      const [ledger, jobs, traces] = await Promise.all([
+        fetch("/api/ledger").then(r => r.json()),
+        fetch("/api/jobs").then(r => r.json()),
+        fetch("/api/traces?limit=40").then(r => r.json()),
+      ]);
+
+      document.getElementById("ledgerTable").innerHTML =
+        `<table><tr><th>Payment ID</th><th>Поставщик</th><th>Счет</th><th>Сумма (KZT)</th><th>Отдел</th><th>Статус</th><th>Кем</th></tr>` +
+        (ledger.payments || []).map(p =>
+          `<tr><td>${p.payment_id}</td><td>${p.vendor_name}</td><td>${p.invoice_number}</td><td>${Number(p.amount_kzt).toLocaleString()}</td><td>${p.department}</td><td>${p.status}</td><td>${p.approved_by}</td></tr>`
+        ).join("") + `</table>`;
+
+      document.getElementById("jobsTable").innerHTML =
+        `<table><tr><th>Job ID</th><th>Файл</th><th>Статус</th><th>Флаги</th><th>Payment ID</th><th>Цена (USD)</th></tr>` +
+        (jobs.jobs || []).map(j =>
+          `<tr><td>${j.job_id}</td><td>${j.filename}</td><td><span class="badge st-${j.status}">${j.status}</span></td><td>${(j.flags||[]).join(", ")||"—"}</td><td>${j.payment_id||"—"}</td><td>${j.total_cost_usd ?? "unknown"}</td></tr>`
+        ).join("") + `</table>`;
+
+      document.getElementById("tracesTable").innerHTML =
+        `<table><tr><th>Job</th><th>Шаг</th><th>Компонент</th><th>Статус</th><th>Модель</th><th>Токены</th><th>Latency</th></tr>` +
+        (traces.events || []).slice().reverse().map(e =>
+          `<tr><td>${e.job_id}</td><td>${e.step}</td><td>${e.component}</td><td>${e.status}</td><td>${e.provider?`${e.provider}/${e.model}`:"—"}</td><td>${e.input_tokens}+${e.output_tokens}</td><td>${e.latency_ms} ms</td></tr>`
+        ).join("") + `</table>`;
+    }
+
+    refreshTables();
+  </script>
+</body>
+</html>

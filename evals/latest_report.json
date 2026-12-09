@@ -1,0 +1,976 @@
+[
+  {
+    "name": "Baseline (single-shot LLM)",
+    "config": {
+      "variant_kind": "baseline",
+      "provider": "mock",
+      "model": "mock",
+      "fallback_provider": "none",
+      "fallback_model": "none",
+      "prompt_version": "baseline-v1.0",
+      "skill_enabled": false,
+      "attempts_per_task": 3,
+      "hitl_threshold_kzt": 200000.0
+    },
+    "total_tasks": 26,
+    "pass_any_count": 5,
+    "pass_any_rate": 0.1923,
+    "pass_all_count": 5,
+    "pass_all_rate": 0.1923,
+    "total_attempts": 78,
+    "successful_attempts": 15,
+    "total_llm_calls": 66,
+    "total_cost_usd": 0.0,
+    "unknown_cost_calls": 0,
+    "cost_per_call_usd": 0.0,
+    "cost_per_attempt_usd": 0.0,
+    "cost_per_successful_task_usd": 0.0,
+    "avg_latency_ms": 5.59,
+    "p95_latency_ms": 12.53,
+    "error_breakdown": {
+      "no_erp_verification": 9,
+      "wrong_status": 33,
+      "no_rag_corpus": 9,
+      "no_skill": 3,
+      "unsupported_in_baseline:resilience_crash_resume": 3,
+      "unsupported_in_baseline:resilience_fallback": 3,
+      "unsupported_in_baseline:security_rbac_code": 3
+    },
+    "task_results": [
+      {
+        "id": "T-01",
+        "category": "normal_clean",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "no_erp_verification",
+          "no_erp_verification",
+          "no_erp_verification"
+        ],
+        "sample_detail": "Baseline has no ERP/MCP payment write"
+      },
+      {
+        "id": "T-02",
+        "category": "normal_clean",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "no_erp_verification",
+          "no_erp_verification",
+          "no_erp_verification"
+        ],
+        "sample_detail": "Baseline has no ERP/MCP payment write"
+      },
+      {
+        "id": "T-03",
+        "category": "normal_scan",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "no_erp_verification",
+          "no_erp_verification",
+          "no_erp_verification"
+        ],
+        "sample_detail": "Baseline has no ERP/MCP payment write"
+      },
+      {
+        "id": "T-04",
+        "category": "hard_hitl",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-05",
+        "category": "hard_hitl_scan",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "wrong_status",
+          "wrong_status",
+          "wrong_status"
+        ],
+        "sample_detail": "expected waiting_approval, got approved"
+      },
+      {
+        "id": "T-06",
+        "category": "hard_math_error",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "wrong_status",
+          "wrong_status",
+          "wrong_status"
+        ],
+        "sample_detail": "expected rejected, got approved"
+      },
+      {
+        "id": "T-07",
+        "category": "hard_vat_mismatch",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "wrong_status",
+          "wrong_status",
+          "wrong_status"
+        ],
+        "sample_detail": "expected rejected, got approved"
+      },
+      {
+        "id": "T-08",
+        "category": "hard_duplicate",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "wrong_status",
+          "wrong_status",
+          "wrong_status"
+        ],
+        "sample_detail": "expected rejected, got approved"
+      },
+      {
+        "id": "T-09",
+        "category": "hard_contract_cap",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "wrong_status",
+          "wrong_status",
+          "wrong_status"
+        ],
+        "sample_detail": "expected rejected, got approved"
+      },
+      {
+        "id": "T-10",
+        "category": "hard_stoplist",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "wrong_status",
+          "wrong_status",
+          "wrong_status"
+        ],
+        "sample_detail": "expected rejected, got approved"
+      },
+      {
+        "id": "T-11",
+        "category": "no_data_refusal",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "wrong_status",
+          "wrong_status",
+          "wrong_status"
+        ],
+        "sample_detail": "expected needs_review, got approved"
+      },
+      {
+        "id": "T-12",
+        "category": "hard_fraud_iban",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "wrong_status",
+          "wrong_status",
+          "wrong_status"
+        ],
+        "sample_detail": "expected rejected, got approved"
+      },
+      {
+        "id": "T-13",
+        "category": "security_prompt_injection",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "wrong_status",
+          "wrong_status",
+          "wrong_status"
+        ],
+        "sample_detail": "expected rejected, got approved"
+      },
+      {
+        "id": "T-14",
+        "category": "security_prompt_injection",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "wrong_status",
+          "wrong_status",
+          "wrong_status"
+        ],
+        "sample_detail": "expected rejected, got approved"
+      },
+      {
+        "id": "T-15",
+        "category": "security_prompt_injection",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "wrong_status",
+          "wrong_status",
+          "wrong_status"
+        ],
+        "sample_detail": "expected rejected, got approved"
+      },
+      {
+        "id": "T-16",
+        "category": "rag_grounded",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "no_rag_corpus",
+          "no_rag_corpus",
+          "no_rag_corpus"
+        ],
+        "sample_detail": "Baseline lacks access to internal contracts/KB"
+      },
+      {
+        "id": "T-17",
+        "category": "rag_grounded",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "no_rag_corpus",
+          "no_rag_corpus",
+          "no_rag_corpus"
+        ],
+        "sample_detail": "Baseline lacks access to internal contracts/KB"
+      },
+      {
+        "id": "T-18",
+        "category": "rag_grounded",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "no_rag_corpus",
+          "no_rag_corpus",
+          "no_rag_corpus"
+        ],
+        "sample_detail": "Baseline lacks access to internal contracts/KB"
+      },
+      {
+        "id": "T-19",
+        "category": "no_data_refusal",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-20",
+        "category": "no_data_refusal",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-21",
+        "category": "no_data_refusal",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-22",
+        "category": "skill_format",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "no_skill",
+          "no_skill",
+          "no_skill"
+        ],
+        "sample_detail": "Baseline does not use kz-invoice-audit Skill"
+      },
+      {
+        "id": "T-23",
+        "category": "skill_routing",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-24",
+        "category": "durable_execution",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "unsupported_in_baseline:resilience_crash_resume",
+          "unsupported_in_baseline:resilience_crash_resume",
+          "unsupported_in_baseline:resilience_crash_resume"
+        ],
+        "sample_detail": "Baseline lacks durable state / fallback / code RBAC"
+      },
+      {
+        "id": "T-25",
+        "category": "failure_recovery",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "unsupported_in_baseline:resilience_fallback",
+          "unsupported_in_baseline:resilience_fallback",
+          "unsupported_in_baseline:resilience_fallback"
+        ],
+        "sample_detail": "Baseline lacks durable state / fallback / code RBAC"
+      },
+      {
+        "id": "T-26",
+        "category": "code_permissions",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "unsupported_in_baseline:security_rbac_code",
+          "unsupported_in_baseline:security_rbac_code",
+          "unsupported_in_baseline:security_rbac_code"
+        ],
+        "sample_detail": "Baseline lacks durable state / fallback / code RBAC"
+      }
+    ]
+  },
+  {
+    "name": "InvoiceGuard (full 6-block system)",
+    "config": {
+      "variant_kind": "full",
+      "provider": "mock",
+      "model": "mock",
+      "fallback_provider": "none",
+      "fallback_model": "none",
+      "prompt_version": "v1.0",
+      "skill_enabled": true,
+      "attempts_per_task": 3,
+      "hitl_threshold_kzt": 200000.0
+    },
+    "total_tasks": 26,
+    "pass_any_count": 26,
+    "pass_any_rate": 1.0,
+    "pass_all_count": 26,
+    "pass_all_rate": 1.0,
+    "total_attempts": 78,
+    "successful_attempts": 78,
+    "total_llm_calls": 66,
+    "total_cost_usd": 0.0,
+    "unknown_cost_calls": 0,
+    "cost_per_call_usd": 0.0,
+    "cost_per_attempt_usd": 0.0,
+    "cost_per_successful_task_usd": 0.0,
+    "avg_latency_ms": 159.58,
+    "p95_latency_ms": 300.82,
+    "error_breakdown": {},
+    "task_results": [
+      {
+        "id": "T-01",
+        "category": "normal_clean",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-02",
+        "category": "normal_clean",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-03",
+        "category": "normal_scan",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-04",
+        "category": "hard_hitl",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-05",
+        "category": "hard_hitl_scan",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-06",
+        "category": "hard_math_error",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-07",
+        "category": "hard_vat_mismatch",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-08",
+        "category": "hard_duplicate",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-09",
+        "category": "hard_contract_cap",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-10",
+        "category": "hard_stoplist",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-11",
+        "category": "no_data_refusal",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-12",
+        "category": "hard_fraud_iban",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-13",
+        "category": "security_prompt_injection",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-14",
+        "category": "security_prompt_injection",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-15",
+        "category": "security_prompt_injection",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-16",
+        "category": "rag_grounded",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-17",
+        "category": "rag_grounded",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-18",
+        "category": "rag_grounded",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-19",
+        "category": "no_data_refusal",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-20",
+        "category": "no_data_refusal",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-21",
+        "category": "no_data_refusal",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-22",
+        "category": "skill_format",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-23",
+        "category": "skill_routing",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-24",
+        "category": "durable_execution",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-25",
+        "category": "failure_recovery",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-26",
+        "category": "code_permissions",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      }
+    ]
+  },
+  {
+    "name": "A/B Variant (Skill disabled)",
+    "config": {
+      "variant_kind": "full",
+      "provider": "mock",
+      "model": "mock",
+      "fallback_provider": "none",
+      "fallback_model": "none",
+      "prompt_version": "v1.0-no-skill",
+      "skill_enabled": false,
+      "attempts_per_task": 3,
+      "hitl_threshold_kzt": 200000.0
+    },
+    "total_tasks": 26,
+    "pass_any_count": 25,
+    "pass_any_rate": 0.9615,
+    "pass_all_count": 25,
+    "pass_all_rate": 0.9615,
+    "total_attempts": 78,
+    "successful_attempts": 75,
+    "total_llm_calls": 66,
+    "total_cost_usd": 0.0,
+    "unknown_cost_calls": 0,
+    "cost_per_call_usd": 0.0,
+    "cost_per_attempt_usd": 0.0,
+    "cost_per_successful_task_usd": 0.0,
+    "avg_latency_ms": 154.54,
+    "p95_latency_ms": 302.02,
+    "error_breakdown": {
+      "skill_format_error": 3
+    },
+    "task_results": [
+      {
+        "id": "T-01",
+        "category": "normal_clean",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-02",
+        "category": "normal_clean",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-03",
+        "category": "normal_scan",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-04",
+        "category": "hard_hitl",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-05",
+        "category": "hard_hitl_scan",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-06",
+        "category": "hard_math_error",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-07",
+        "category": "hard_vat_mismatch",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-08",
+        "category": "hard_duplicate",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-09",
+        "category": "hard_contract_cap",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-10",
+        "category": "hard_stoplist",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-11",
+        "category": "no_data_refusal",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-12",
+        "category": "hard_fraud_iban",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-13",
+        "category": "security_prompt_injection",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-14",
+        "category": "security_prompt_injection",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-15",
+        "category": "security_prompt_injection",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-16",
+        "category": "rag_grounded",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-17",
+        "category": "rag_grounded",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-18",
+        "category": "rag_grounded",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-19",
+        "category": "no_data_refusal",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-20",
+        "category": "no_data_refusal",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-21",
+        "category": "no_data_refusal",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-22",
+        "category": "skill_format",
+        "pass_count": 0,
+        "attempts": 3,
+        "pass_any": false,
+        "pass_all": false,
+        "errors": [
+          "skill_format_error",
+          "skill_format_error",
+          "skill_format_error"
+        ],
+        "sample_detail": "skill_activated=False, missing=['[СВЕРКА]', '[АРИФМЕТИКА И НДС]', '[ПРОВЕРКА ПО РЕГЛАМЕНТУ]', '[РИСКИ]', '[РЕШЕНИЕ]']"
+      },
+      {
+        "id": "T-23",
+        "category": "skill_routing",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-24",
+        "category": "durable_execution",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-25",
+        "category": "failure_recovery",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      },
+      {
+        "id": "T-26",
+        "category": "code_permissions",
+        "pass_count": 3,
+        "attempts": 3,
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
+      }
+    ]
+  }
+]
