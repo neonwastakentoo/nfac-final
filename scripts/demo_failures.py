@@ -22,7 +22,7 @@ from invoiceguard.tracing import Tracer
 
 
 async def main() -> None:
-    with tempfile.TemporaryDirectory(prefix="ig_fail_demo_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="ig_fail_demo_", ignore_cleanup_errors=True) as tmp:
         rt = Path(tmp)
         inv = INVOICES_DIR / "INV-001.pdf"
 

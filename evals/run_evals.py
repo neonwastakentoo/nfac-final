@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import logging
 import os
 import statistics
 import tempfile
@@ -36,6 +37,10 @@ from invoiceguard.llm import LLMClient
 from invoiceguard.mcp_server import ERPClient
 from invoiceguard.rag import HybridRAG
 from invoiceguard.tracing import Tracer
+
+# Keep CLI output clean (suppress per-request httpx 200 OK spam)
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
 
 TASKS_PATH = PROJECT_ROOT / "evals" / "tasks.json"
 REPORTS_DIR = PROJECT_ROOT / "evals"
@@ -130,7 +135,7 @@ async def _run_full_task_once(
     settings: Settings,
 ) -> AttemptOutcome:
     t0 = time.perf_counter()
-    with tempfile.TemporaryDirectory(prefix="ig_eval_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="ig_eval_", ignore_cleanup_errors=True) as tmp:
         rt = Path(tmp)
         local_settings = settings.model_copy(
             update={
@@ -377,7 +382,8 @@ async def evaluate_variant(
         total_tasks=len(tasks),
     )
 
-    for task in tasks:
+    print(f"\n>>> Variant: {name} ({provider}/{model}, skill={skill_enabled})", flush=True)
+    for idx, task in enumerate(tasks, start=1):
         outcomes: list[AttemptOutcome] = []
         for _ in range(attempts):
             try:
@@ -417,6 +423,10 @@ async def evaluate_variant(
             report.pass_any_count += 1
         if pass_count == attempts:
             report.pass_all_count += 1
+
+        marker = "PASS" if pass_count == attempts else ("PARTIAL" if pass_count > 0 else "FAIL")
+        err_hint = f" [{outcomes[0].error_type}]" if pass_count < attempts and outcomes else ""
+        print(f"  [{idx:02d}/{len(tasks)}] {task['id']} ({task['category']}): {pass_count}/{attempts} {marker}{err_hint}", flush=True)
 
         report.task_results.append(
             {
