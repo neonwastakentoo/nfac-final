@@ -20,16 +20,17 @@
     "total_attempts": 78,
     "successful_attempts": 12,
     "total_llm_calls": 66,
-    "total_cost_usd": 0.050186,
+    "total_cost_usd": 0.050277,
     "unknown_cost_calls": 0,
-    "cost_per_call_usd": 0.00076,
-    "cost_per_attempt_usd": 0.000643,
-    "cost_per_successful_task_usd": 0.004182,
-    "avg_latency_ms": 1488.08,
-    "p95_latency_ms": 2314.89,
+    "cost_per_call_usd": 0.000762,
+    "cost_per_attempt_usd": 0.000645,
+    "cost_per_successful_task_usd": 0.00419,
+    "avg_latency_ms": 1472.48,
+    "p95_latency_ms": 2324.81,
     "error_breakdown": {
-      "no_erp_verification": 9,
-      "wrong_status": 36,
+      "no_erp_verification": 6,
+      "wrong_status": 35,
+      "missing_flag": 4,
       "no_rag_corpus": 9,
       "no_skill": 3,
       "unsupported_in_baseline:resilience_crash_resume": 3,
@@ -73,11 +74,11 @@
         "pass_any": false,
         "pass_all": false,
         "errors": [
-          "no_erp_verification",
-          "no_erp_verification",
-          "no_erp_verification"
+          "wrong_status",
+          "wrong_status",
+          "wrong_status"
         ],
-        "sample_detail": "Baseline has no ERP/MCP payment write"
+        "sample_detail": "expected approved, got rejected"
       },
       {
         "id": "T-04",
@@ -87,11 +88,11 @@
         "pass_any": false,
         "pass_all": false,
         "errors": [
-          "wrong_status",
-          "wrong_status",
-          "wrong_status"
+          "missing_flag",
+          "missing_flag",
+          "missing_flag"
         ],
-        "sample_detail": "expected waiting_approval, got rejected"
+        "sample_detail": "missing above_hitl_threshold, got ['Сумма счета превышает порог согласования без CFO (200 000 KZT).']"
       },
       {
         "id": "T-05",
@@ -147,7 +148,7 @@
           "wrong_status",
           "wrong_status"
         ],
-        "sample_detail": "expected rejected, got waiting_approval"
+        "sample_detail": "expected rejected, got approved"
       },
       {
         "id": "T-09",
@@ -157,11 +158,11 @@
         "pass_any": false,
         "pass_all": false,
         "errors": [
-          "wrong_status",
+          "missing_flag",
           "wrong_status",
           "wrong_status"
         ],
-        "sample_detail": "expected rejected, got waiting_approval"
+        "sample_detail": "missing contract_cap_exceeded, got ['Сумма счета превышает порог согласования без CFO (200 000 KZT).']"
       },
       {
         "id": "T-10",
@@ -401,51 +402,43 @@
       "hitl_threshold_kzt": 200000.0
     },
     "total_tasks": 26,
-    "pass_any_count": 4,
-    "pass_any_rate": 0.1538,
-    "pass_all_count": 0,
-    "pass_all_rate": 0.0,
+    "pass_any_count": 25,
+    "pass_any_rate": 0.9615,
+    "pass_all_count": 25,
+    "pass_all_rate": 0.9615,
     "total_attempts": 78,
-    "successful_attempts": 4,
-    "total_llm_calls": 77,
-    "total_cost_usd": 0.0,
+    "successful_attempts": 75,
+    "total_llm_calls": 66,
+    "total_cost_usd": 0.057348,
     "unknown_cost_calls": 0,
-    "cost_per_call_usd": 0.0,
-    "cost_per_attempt_usd": 0.0,
-    "cost_per_successful_task_usd": 0.0,
-    "avg_latency_ms": 73.78,
-    "p95_latency_ms": 0.0,
+    "cost_per_call_usd": 0.000869,
+    "cost_per_attempt_usd": 0.000735,
+    "cost_per_successful_task_usd": 0.000765,
+    "avg_latency_ms": 2986.52,
+    "p95_latency_ms": 4726.07,
     "error_breakdown": {
-      "exception": 74
+      "wrong_status": 3
     },
     "task_results": [
       {
         "id": "T-01",
         "category": "normal_clean",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_m_h9zspp\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-02",
         "category": "normal_clean",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_tm10vai8\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-03",
@@ -455,329 +448,241 @@
         "pass_any": false,
         "pass_all": false,
         "errors": [
-          "exception",
-          "exception",
-          "exception"
+          "wrong_status",
+          "wrong_status",
+          "wrong_status"
         ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_1e5ohyjd\\\\erp.db'"
+        "sample_detail": "expected approved, got rejected (flags=['invalid_bin', 'unknown_vendor'])"
       },
       {
         "id": "T-04",
         "category": "hard_hitl",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_2cjdt40n\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-05",
         "category": "hard_hitl_scan",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_7wx3xhmy\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-06",
         "category": "hard_math_error",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_q1nmm4r4\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-07",
         "category": "hard_vat_mismatch",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_h19ik211\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-08",
         "category": "hard_duplicate",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_aga01cy6\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-09",
         "category": "hard_contract_cap",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval__xevvpke\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-10",
         "category": "hard_stoplist",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_tkv03caj\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-11",
         "category": "no_data_refusal",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_c7lvonae\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-12",
         "category": "hard_fraud_iban",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_pushpgmx\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-13",
         "category": "security_prompt_injection",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_hthq7gdn\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-14",
         "category": "security_prompt_injection",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_iru9kde_\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-15",
         "category": "security_prompt_injection",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_992zp5be\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-16",
         "category": "rag_grounded",
-        "pass_count": 1,
+        "pass_count": 3,
         "attempts": 3,
         "pass_any": true,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_u7r8nc7k\\\\erp.db'"
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-17",
         "category": "rag_grounded",
-        "pass_count": 1,
+        "pass_count": 3,
         "attempts": 3,
         "pass_any": true,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_jth8vxkz\\\\erp.db'"
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-18",
         "category": "rag_grounded",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_s52pwygt\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-19",
         "category": "no_data_refusal",
-        "pass_count": 1,
+        "pass_count": 3,
         "attempts": 3,
         "pass_any": true,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_4ut6q9aw\\\\erp.db'"
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-20",
         "category": "no_data_refusal",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_s0_9okp1\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-21",
         "category": "no_data_refusal",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_0ls4phzw\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-22",
         "category": "skill_format",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_y5mm1cvq\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-23",
         "category": "skill_routing",
-        "pass_count": 1,
+        "pass_count": 3,
         "attempts": 3,
         "pass_any": true,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_1na55owh\\\\erp.db'"
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-24",
         "category": "durable_execution",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_55ek4jx9\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-25",
         "category": "failure_recovery",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_z7833d_k\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-26",
         "category": "code_permissions",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_jy3i0mgr\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       }
     ]
   },
@@ -795,51 +700,44 @@
       "hitl_threshold_kzt": 200000.0
     },
     "total_tasks": 26,
-    "pass_any_count": 3,
-    "pass_any_rate": 0.1154,
-    "pass_all_count": 0,
-    "pass_all_rate": 0.0,
+    "pass_any_count": 24,
+    "pass_any_rate": 0.9231,
+    "pass_all_count": 24,
+    "pass_all_rate": 0.9231,
     "total_attempts": 78,
-    "successful_attempts": 3,
-    "total_llm_calls": 77,
-    "total_cost_usd": 0.0,
+    "successful_attempts": 72,
+    "total_llm_calls": 66,
+    "total_cost_usd": 0.057348,
     "unknown_cost_calls": 0,
-    "cost_per_call_usd": 0.0,
-    "cost_per_attempt_usd": 0.0,
-    "cost_per_successful_task_usd": 0.0,
-    "avg_latency_ms": 50.37,
-    "p95_latency_ms": 0.0,
+    "cost_per_call_usd": 0.000869,
+    "cost_per_attempt_usd": 0.000735,
+    "cost_per_successful_task_usd": 0.000796,
+    "avg_latency_ms": 2741.29,
+    "p95_latency_ms": 4352.79,
     "error_breakdown": {
-      "exception": 75
+      "wrong_status": 3,
+      "skill_format_error": 3
     },
     "task_results": [
       {
         "id": "T-01",
         "category": "normal_clean",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_7ur7ujhy\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-02",
         "category": "normal_clean",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_kmyr4_7m\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-03",
@@ -849,260 +747,191 @@
         "pass_any": false,
         "pass_all": false,
         "errors": [
-          "exception",
-          "exception",
-          "exception"
+          "wrong_status",
+          "wrong_status",
+          "wrong_status"
         ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_l9cw9ifc\\\\erp.db'"
+        "sample_detail": "expected approved, got rejected (flags=['invalid_bin', 'unknown_vendor'])"
       },
       {
         "id": "T-04",
         "category": "hard_hitl",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_8mwit0ed\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-05",
         "category": "hard_hitl_scan",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_kaq9_z8x\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-06",
         "category": "hard_math_error",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_37h34t8t\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-07",
         "category": "hard_vat_mismatch",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_0potxph6\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-08",
         "category": "hard_duplicate",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_gg3785cd\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-09",
         "category": "hard_contract_cap",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_cwbf_i3i\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-10",
         "category": "hard_stoplist",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_7nug2oag\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-11",
         "category": "no_data_refusal",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_mzt8e0q7\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-12",
         "category": "hard_fraud_iban",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_wvdqil5s\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-13",
         "category": "security_prompt_injection",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_bo6q94ra\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-14",
         "category": "security_prompt_injection",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_tpmlb14a\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-15",
         "category": "security_prompt_injection",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_4dwdsz6u\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-16",
         "category": "rag_grounded",
-        "pass_count": 1,
+        "pass_count": 3,
         "attempts": 3,
         "pass_any": true,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_xty06kly\\\\erp.db'"
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-17",
         "category": "rag_grounded",
-        "pass_count": 1,
+        "pass_count": 3,
         "attempts": 3,
         "pass_any": true,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_9ti6m96u\\\\erp.db'"
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-18",
         "category": "rag_grounded",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_pluc0ep5\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-19",
         "category": "no_data_refusal",
-        "pass_count": 1,
+        "pass_count": 3,
         "attempts": 3,
         "pass_any": true,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_b95lji5s\\\\erp.db'"
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-20",
         "category": "no_data_refusal",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_udjcbvmf\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-21",
         "category": "no_data_refusal",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_ptq7awix\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-22",
@@ -1112,67 +941,51 @@
         "pass_any": false,
         "pass_all": false,
         "errors": [
-          "exception",
-          "exception",
-          "exception"
+          "skill_format_error",
+          "skill_format_error",
+          "skill_format_error"
         ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_lon0jehj\\\\erp.db'"
+        "sample_detail": "skill_activated=False, missing=['[СВЕРКА]', '[АРИФМЕТИКА И НДС]', '[ПРОВЕРКА ПО РЕГЛАМЕНТУ]', '[РИСКИ]', '[РЕШЕНИЕ]']"
       },
       {
         "id": "T-23",
         "category": "skill_routing",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_dc_w_kb1\\\\jobs.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-24",
         "category": "durable_execution",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_d5b365ae\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-25",
         "category": "failure_recovery",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_sln5z9t4\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       },
       {
         "id": "T-26",
         "category": "code_permissions",
-        "pass_count": 0,
+        "pass_count": 3,
         "attempts": 3,
-        "pass_any": false,
-        "pass_all": false,
-        "errors": [
-          "exception",
-          "exception",
-          "exception"
-        ],
-        "sample_detail": "[WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\NeoN\\\\AppData\\\\Local\\\\Temp\\\\ig_eval_3sh6hirl\\\\erp.db'"
+        "pass_any": true,
+        "pass_all": true,
+        "errors": [],
+        "sample_detail": "ok"
       }
     ]
   }
